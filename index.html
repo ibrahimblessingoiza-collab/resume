@@ -771,9 +771,9 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
       </a>
       <figure class="polaroid" aria-hidden="true">
         <div class="photo">
-          <!-- PHOTO: your current photo. To change it, upload images/hero.jpg and set src="images/hero.jpg" -->
-          <img src="https://i.postimg.cc/P5psFZmS/4ae05d1d_b0a1_43ff_89ce_555cbbb788c9_(1).jpg" alt="" onerror="this.remove()">
-          <span class="ph">Your photo here<br>images/hero.jpg</span>
+          <!-- PHOTO: upload hero.jpg (or .png) to the main folder of the repo and it shows here. Until then it uses your hosted photo. -->
+          <img src="hero.jpg" data-alt="hero.png|https://htmlhoster.com/p/BB47G8H8/e11e0574-1e01-40ed-aa36-d2f622ded698-1_all_6693.jpg|https://i.postimg.cc/P5psFZmS/4ae05d1d_b0a1_43ff_89ce_555cbbb788c9_(1).jpg" alt="" onerror="const n=(this.dataset.alt||'').split('|').filter(Boolean);if(n.length){this.src=n.shift();this.dataset.alt=n.join('|')}else{this.remove()}">
+          <span class="ph">Your photo here<br>hero.jpg</span>
         </div>
         <figcaption>it's giving sales</figcaption>
       </figure>
@@ -1113,8 +1113,8 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
     <div class="swipe shelf">
       <article class="product">
         <div class="book-wrap"><div class="book bk1" data-tilt>
-          <!-- COVER: upload images/book1.jpg to replace this mock cover -->
-          <img src="images/book1.jpg" alt="" onerror="this.remove()">
+          <!-- COVER: upload book1.jpg, book2.jpg, book3.jpg to the main folder to replace the mock covers -->
+          <img src="book1.jpg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='book1.png'}else{this.remove()}">
           <span class="bk-no">Book 1</span><span class="bk-title">Social Media Management</span><span class="bk-by">Lazy Gurl Guides</span>
         </div></div>
         <h3>From "I like social media" to "I get paid for it"</h3>
@@ -1124,7 +1124,7 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
       </article>
       <article class="product">
         <div class="book-wrap"><div class="book bk2" data-tilt>
-          <img src="images/book2.jpg" alt="" onerror="this.remove()">
+          <img src="book2.jpg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='book2.png'}else{this.remove()}">
           <span class="bk-no">Book 2</span><span class="bk-title">Social Media Marketing</span><span class="bk-by">Lazy Gurl Guides</span>
         </div></div>
         <h3>Posting every day and still not selling? Start here</h3>
@@ -1134,7 +1134,7 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
       </article>
       <article class="product">
         <div class="book-wrap"><div class="book bk3" data-tilt>
-          <img src="images/book3.jpg" alt="" onerror="this.remove()">
+          <img src="book3.jpg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='book3.png'}else{this.remove()}">
           <span class="bk-no">Book 3</span><span class="bk-title">Content Strategy</span><span class="bk-by">Lazy Gurl Guides</span>
         </div></div>
         <h3>Stop posting what you're told. Decide what gets made</h3>
@@ -1199,9 +1199,9 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
   <div class="wrap">
     <div class="about-photo">
       <div class="photo">
-        <!-- PHOTO: to change it, upload images/about.jpg and set src="images/about.jpg" -->
-        <img src="https://i.postimg.cc/P5psFZmS/4ae05d1d_b0a1_43ff_89ce_555cbbb788c9_(1).jpg" alt="Z, founder of Z Does Marketing" onerror="this.remove()">
-        <span class="ph">Your photo here<br>images/about.jpg</span>
+        <!-- PHOTO: about.jpg in the main folder of the repo (1200 x 1500). To change it, replace that file -->
+        <img src="about.jpg" alt="Z, founder of Z Does Marketing" onerror="this.remove()">
+        <span class="ph">Your photo here<br>about.jpg</span>
       </div>
       <span class="sticker" aria-hidden="true">that's me ✦</span>
     </div>
@@ -1225,19 +1225,19 @@ footer .logo .z{border-color:var(--yellow);box-shadow:2px 2px 0 var(--yellow)}
     <div class="swipe pf-grid">
       <a class="pf c-corp" href="portfolio.html#corperland">
         <span class="pf-band"><span class="pf-logo">C</span></span>
-        <span class="pf-body"><b>Corperland.ng</b><span>Product marketing, content and email</span><span class="result">566% user growth</span></span>
+        <span class="pf-body"><b>Corperland.ng</b><span>Email marketing, media buying and community</span><span class="result">14,000+ users</span></span>
       </a>
       <a class="pf c-black" href="portfolio.html#blacksmith">
         <span class="pf-band"><span class="pf-logo">B</span></span>
-        <span class="pf-body"><b>blacksmithexp</b><span>Content and Meta ads</span><span class="result">4 posts a week, every channel</span></span>
+        <span class="pf-body"><b>blacksmithexp</b><span>Content, community and paid ads</span><span class="result">3,000+ users</span></span>
       </a>
       <a class="pf c-ziona" href="portfolio.html#ziona">
         <span class="pf-band"><span class="pf-logo">Z</span></span>
-        <span class="pf-body"><b>Ziona</b><span>Launch content and growth</span><span class="result">Nigeria + US growth plan</span></span>
+        <span class="pf-body"><b>Ziona</b><span>Influencers, UGC and growth</span><span class="result">300+ users, zero ad spend</span></span>
       </a>
       <a class="pf c-antro" href="portfolio.html#antropee">
         <span class="pf-band"><span class="pf-logo">A</span></span>
-        <span class="pf-body"><b>Antropee</b><span>Marketing manager, paid media</span><span class="result">Q4 campaign lead</span></span>
+        <span class="pf-body"><b>Antropee</b><span>Head of paid media</span><span class="result">4x ROAS for clients</span></span>
       </a>
     </div>
     <div class="port-cta">

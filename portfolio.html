@@ -144,6 +144,7 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem)
 .kind{flex:none;font-size:.72rem;font-weight:800;border:2px solid var(--plum);border-radius:999px;padding:.1rem .5rem;background:var(--yellow)}
 .play{position:absolute;left:50%;top:40%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--pink);border:3px solid var(--plum);display:grid;place-items:center;font-size:1.2rem;pointer-events:none;box-shadow:3px 3px 0 var(--plum)}
 .tile.hide{display:none}
+.tile.real:not(.ok){display:none}
 .ph-tile{aspect-ratio:var(--ar,4/5);display:grid;place-items:center;text-align:center;padding:1rem;background:repeating-linear-gradient(45deg,var(--blush) 0 14px,var(--lilac) 14px 28px);font-weight:800}
 .ph-tile span{background:rgba(255,255,255,.88);border-radius:12px;padding:.5rem .8rem}
 .lib-more{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
@@ -188,7 +189,13 @@ dialog.sheet[open]{animation:sheetIn .5s cubic-bezier(.2,1.2,.4,1)}
 .did li{background:var(--white);border:2.5px solid var(--plum);border-radius:16px;padding:.8rem 1rem .8rem 2.6rem;position:relative;box-shadow:3px 3px 0 var(--plum)}
 .did li::before{content:"✦";position:absolute;left:1rem;top:.75rem;color:var(--pink);-webkit-text-stroke:.6px var(--plum)}
 .did li b{display:block}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.res .stat strong{font-size:clamp(1.6rem,3vw,2.2rem)}
+.feature{background:var(--yellow);border:3px solid var(--plum);border-radius:24px;padding:1.4rem 1.5rem;box-shadow:6px 6px 0 var(--plum)}
+.feature h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);margin:.5rem 0 .4rem}
+.feature p{max-width:64ch;font-weight:600}
+.f-tag{display:inline-block;background:var(--plum);color:var(--yellow);font-weight:800;font-size:.82rem;border-radius:999px;padding:.2rem .75rem}
+.did .when{display:inline-block;font-weight:800;font-size:.75rem;background:var(--yellow);border-radius:999px;padding:.05rem .55rem;margin-bottom:.3rem}
 .res .stat{box-shadow:4px 4px 0 var(--plum)}
 .res .stat:nth-child(2){background:var(--yellow)}
 .stat.todo{background:repeating-linear-gradient(45deg,var(--white) 0 10px,var(--blush) 10px 20px)!important;border-style:dashed}
@@ -295,17 +302,17 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
     <div>
       <p class="hello"><i aria-hidden="true">✦</i>Portfolio by Z Does Marketing</p>
       <h1 id="p-title">The work.</h1>
-      <p class="lede">Product marketing, paid ads, content and growth for brands across Nigeria, the UK and the US. Tap a client to see what I did, the results and the visuals.</p>
+      <p class="lede">Paid media, email, content, communities and creators for brands across Nigeria, the UK and the US. Tap a client to see what I did, the results and the visuals.</p>
       <div class="jump">
         <a href="#clients" class="btn btn-plum">See the clients</a>
         <a href="#library" class="btn btn-white">Creative library</a>
       </div>
     </div>
     <div class="stats" aria-label="Highlights">
-      <div class="stat rv"><strong data-count="566" data-suf="%">566%</strong><small>User growth at Corperland.ng</small></div>
+      <div class="stat rv"><strong data-count="14000" data-suf="+">14,000+</strong><small>Users on Corperland.ng</small></div>
+      <div class="stat rv"><strong data-count="3000" data-suf="+">3,000+</strong><small>Developers on blacksmithexp</small></div>
+      <div class="stat rv"><strong data-count="4" data-suf="x">4x</strong><small>ROAS for KJ Kilishi at Antropee</small></div>
       <div class="stat rv"><strong data-count="23" data-suf="x">23x</strong><small>Peak ROAS on Meta ads</small></div>
-      <div class="stat rv"><strong data-count="4.1" data-dec="1" data-suf="%">4.1%</strong><small>Meta CTR, against a 0.5 to 1% average</small></div>
-      <div class="stat rv"><strong data-count="3" data-suf="+ yrs">3+ yrs</strong><small>Running real campaigns</small></div>
     </div>
   </div>
 </section>
@@ -320,40 +327,40 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
       </div>
     </div>
     <div class="client-grid">
-      <a class="client corperland rv" href="#corperland" data-open="corperland">
-        <div class="c-band"><span class="c-logo"><img src="images/logos/corperland.png" alt="" onerror="this.remove()">C</span><span class="c-role">Product marketing manager</span></div>
+      <a class="client corperland rv" href="#corperland">
+        <div class="c-band"><span class="c-logo"><img src="logo-corperland.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo-corperland.jpg'}else{this.remove()}">C</span><span class="c-role">Email + media buying</span></div>
         <div class="c-body">
           <h3>Corperland.ng</h3>
-          <p>Product marketing, content, emails and community for the go-to platform for NYSC corpers.</p>
-          <div class="c-tags"><span class="tag">Product marketing</span><span class="tag">Content</span><span class="tag">Email</span><span class="tag">Community</span></div>
-          <div class="c-foot"><span class="c-win">566% user growth</span><span class="c-open" aria-hidden="true">↗</span></div>
+          <p>Email marketing, media buying, community and monetisation for the go-to platform for NYSC corpers.</p>
+          <div class="c-tags"><span class="tag">Email marketing</span><span class="tag">Media buying</span><span class="tag">Community</span><span class="tag">Partnerships</span></div>
+          <div class="c-foot"><span class="c-win">14,000+ users, under ₦200 each</span><span class="c-open" aria-hidden="true">↗</span></div>
         </div>
       </a>
-      <a class="client blacksmith rv" href="#blacksmith" data-open="blacksmith">
-        <div class="c-band"><span class="c-logo"><img src="images/logos/blacksmithexp.png" alt="" onerror="this.remove()">B</span><span class="c-role">Content and Meta ads</span></div>
+      <a class="client blacksmith rv" href="#blacksmith">
+        <div class="c-band"><span class="c-logo"><img src="logo-blacksmithexp.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo-blacksmithexp.jpg'}else{this.remove()}">B</span><span class="c-role">Content + paid ads</span></div>
         <div class="c-body">
           <h3>blacksmithexp</h3>
-          <p>Content and paid media for an AI-native apprenticeship platform where developers get real experience and employers hire for free.</p>
-          <div class="c-tags"><span class="tag">Meta ads</span><span class="tag">Content</span><span class="tag">B2B + B2C</span></div>
-          <div class="c-foot"><span class="c-win">4 posts a week, every channel</span><span class="c-open" aria-hidden="true">↗</span></div>
+          <p>Content, community and paid ads for an AI-native apprenticeship platform for developers.</p>
+          <div class="c-tags"><span class="tag">Content</span><span class="tag">Community</span><span class="tag">Paid ads</span><span class="tag">Events</span></div>
+          <div class="c-foot"><span class="c-win">3,000+ users, 200+ hackathon builders</span><span class="c-open" aria-hidden="true">↗</span></div>
         </div>
       </a>
-      <a class="client ziona rv" href="#ziona" data-open="ziona">
-        <div class="c-band"><span class="c-logo"><img src="images/logos/ziona.png" alt="" onerror="this.remove()">Z</span><span class="c-role">Content and growth</span></div>
+      <a class="client ziona rv" href="#ziona">
+        <div class="c-band"><span class="c-logo"><img src="logo-ziona.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo-ziona.jpg'}else{this.remove()}">Z</span><span class="c-role">Creators + growth</span></div>
         <div class="c-body">
           <h3>Ziona</h3>
-          <p>Launch content, calendars, Reels and a user-acquisition plan for a faith-based social app.</p>
-          <div class="c-tags"><span class="tag">Launch</span><span class="tag">Meta app installs</span><span class="tag">Creators</span></div>
-          <div class="c-foot"><span class="c-win">Nigeria + US growth plan</span><span class="c-open" aria-hidden="true">↗</span></div>
+          <p>Influencers, UGC, content and growth for a faith-based social app, from launch day.</p>
+          <div class="c-tags"><span class="tag">Influencers + UGC</span><span class="tag">Content</span><span class="tag">Media buying</span></div>
+          <div class="c-foot"><span class="c-win">300+ users with zero ad spend</span><span class="c-open" aria-hidden="true">↗</span></div>
         </div>
       </a>
-      <a class="client antropee rv" href="#antropee" data-open="antropee">
-        <div class="c-band"><span class="c-logo"><img src="images/logos/antropee.png" alt="" onerror="this.remove()">A</span><span class="c-role">Marketing manager</span></div>
+      <a class="client antropee rv" href="#antropee">
+        <div class="c-band"><span class="c-logo"><img src="logo-antropee.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo-antropee.jpg'}else{this.remove()}">A</span><span class="c-role">Head of paid media</span></div>
         <div class="c-body">
           <h3>Antropee</h3>
-          <p>A few things I've done as marketing manager and head of paid media at a marketing agency for African businesses.</p>
-          <div class="c-tags"><span class="tag">Campaign strategy</span><span class="tag">Paid media</span><span class="tag">Video</span></div>
-          <div class="c-foot"><span class="c-win">Q4 campaign lead</span><span class="c-open" aria-hidden="true">↗</span></div>
+          <p>I head the paid media division at a marketing agency for African businesses.</p>
+          <div class="c-tags"><span class="tag">Paid media</span><span class="tag">Email marketing</span><span class="tag">Sales + app installs</span></div>
+          <div class="c-foot"><span class="c-win">4x ROAS for KJ Kilishi</span><span class="c-open" aria-hidden="true">↗</span></div>
         </div>
       </a>
     </div>
@@ -423,31 +430,20 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
 
 <dialog class="sheet" id="cs-corperland" aria-labelledby="cs-corperland-h">
   <div class="s-top"><span class="crumbs">Clients / Corperland.ng</span><div class="s-actions"><button class="icon-btn copy" data-copy aria-label="Copy link to this case study">🔗</button><button class="icon-btn" data-close aria-label="Close" autofocus>✕</button></div></div>
-  <div class="s-hero corperland" style="--c1:#0E7C3A;--c2:#FFFFFF">
-    <span class="c-role" style="color:var(--plum)">Product marketing manager</span>
+  <div class="s-hero" style="--c1:#0E7C3A;--c2:#FFFFFF">
+    <span class="c-role" style="color:var(--plum)">Email marketing and media buying</span>
     <h2 id="cs-corperland-h">Corperland.ng</h2>
-    <p>Corperland helps NYSC corpers through service year and beyond: news, community, jobs and skills. I lead product marketing for its products and keep the community growing and coming back.</p>
-    <div class="c-tags"><span class="tag">Product marketing</span><span class="tag">Content</span><span class="tag">Email</span><span class="tag">Community</span><span class="tag">Video</span></div>
+    <p>Corperland helps NYSC corpers through service year and beyond: news, community, jobs and skills. I lead its email marketing and media buying, run its community, and help turn that audience into revenue.</p>
+    <div class="c-tags"><span class="tag">Email marketing</span><span class="tag">Media buying</span><span class="tag">WhatsApp community</span><span class="tag">Monetisation</span><span class="tag">Partnerships</span></div>
   </div>
   <div class="s-body">
     <div>
       <h3><span class="num">1</span>What I did</h3>
-      <ul class="did">
-        <li><b>Product marketing</b>Positioning and promotion for NERD (the clearance slip service), The Stack courses and the Information Hub.</li>
-        <li><b>Teaching content</b>Carousels that teach, like a 13-slide guide to picking the right digital skill.</li>
-        <li><b>Email campaigns</b>Short, punchy emails that get corpers to act, with minimal links.</li>
-        <li><b>Information Hub articles</b>Guides corpers actually search for, like the NYSC orientation camp guide.</li>
-        <li><b>Job board</b>Live job postings every week for corpers and post-NYSC job seekers.</li>
-        <li><b>Promo video</b>App screens in motion selling NERD, information and careers.</li>
-      </ul>
+      <ul class="did"><li><b>Email marketing</b>Campaigns to 14,000+ users for NERD, The Stack courses and the Information Hub: short, punchy, one clear action.</li><li><b>Media buying</b>Paid campaigns that have kept user acquisition cost under ₦200 for over 2 years.</li><li><b>WhatsApp community</b>I run the community and keep 1,000+ corpers engaged.</li><li><b>Monetisation</b>Helped launch paid features on the platform and turn the audience into buyers of its services.</li><li><b>Strategic partnerships</b>Built partnerships with service providers that open new revenue for the brand.</li><li><b>Articles and content</b>Information Hub articles, teaching carousels and the job board corpers check every week.</li></ul>
     </div>
     <div>
       <h3><span class="num">2</span>Results</h3>
-      <div class="res">
-        <div class="stat"><strong>566%</strong><small>User growth: 1,500 to 10,000+ in 6 months</small></div>
-        <div class="stat"><strong>34.3%</strong><small>MAU/DAU, 2 to 3x the benchmark</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. email open rate or NERD sales</small></div>
-      </div>
+      <div class="res"><div class="stat"><strong>14,000+</strong><small>Users on the platform</small></div><div class="stat"><strong>12,000+</strong><small>Followers across TikTok, Instagram and Facebook</small></div><div class="stat"><strong>Under ₦200</strong><small>User acquisition cost, held for 2+ years</small></div><div class="stat"><strong>1,000+</strong><small>Corpers engaged in the WhatsApp community</small></div><div class="stat"><strong>566%</strong><small>Growth: 1,500 to 10,000+ users in 6 months</small></div><div class="stat"><strong>34.3%</strong><small>MAU/DAU, 2 to 3x the benchmark</small></div></div>
     </div>
     <div>
       <h3><span class="num">3</span>Visuals</h3>
@@ -460,30 +456,20 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
 <dialog class="sheet" id="cs-blacksmith" aria-labelledby="cs-blacksmith-h">
   <div class="s-top"><span class="crumbs">Clients / blacksmithexp</span><div class="s-actions"><button class="icon-btn copy" data-copy aria-label="Copy link to this case study">🔗</button><button class="icon-btn" data-close aria-label="Close" autofocus>✕</button></div></div>
   <div class="s-hero" style="--c1:#0B0B0B;--c2:#22C55E">
-    <span class="c-role" style="color:var(--plum)">Content and Meta ads</span>
+    <span class="c-role" style="color:var(--plum)">Content and paid ads</span>
     <h2 id="cs-blacksmith-h">blacksmithexp</h2>
-    <p>blacksmithexp is an AI-native apprenticeship platform: developers get real work experience with an AI team, and employers hire them for free. I run the brand's content and its Meta ads.</p>
-    <div class="c-tags"><span class="tag">Meta ads</span><span class="tag">Content</span><span class="tag">Strategy</span><span class="tag">B2B + B2C</span></div>
+    <p>blacksmithexp is an AI-native apprenticeship platform: developers get real work experience with an AI team, and employers hire them for free. I plan, create, schedule and manage its content, run its paid ads, and built the community around it.</p>
+    <div class="c-tags"><span class="tag">Content planning</span><span class="tag">Content creation</span><span class="tag">Community</span><span class="tag">Paid ads</span><span class="tag">B2B</span></div>
   </div>
   <div class="s-body">
+    <div class="feature"><span class="f-tag">Community event</span><h3>The Build It Challenge</h3><p>A hackathon where developers used the platform's AI tools to build their own projects and endpoints. 200+ developers took part, and 5 winners, including a woman developer, scored above the threshold and were rewarded.</p></div>
     <div>
       <h3><span class="num">1</span>What I did</h3>
-      <ul class="did">
-        <li><b>Meta signup campaigns</b>Two audiences, two messages: developers who need experience, and hiring managers who want proof of skill.</li>
-        <li><b>Q4 marketing plan</b>A tight plan built around three pillars: hiring, internships through bootcamps, and experience for junior devs.</li>
-        <li><b>Always-on content</b>4 feed posts a week, published on every channel the same day, with Stories in between.</li>
-        <li><b>Weekly series</b>Tech Tip Tuesday, where an AI teammate teaches a beginner tip, and Talent of the Week, a developer showcased for employers.</li>
-        <li><b>Launch content</b>Blacksmith Jobs: worldwide engineering roles filtered by coding level.</li>
-        <li><b>Carousels</b>X-thread style tool breakdowns and a 13-slide intro to the AI team.</li>
-      </ul>
+      <ul class="did"><li><b>Content planning and scheduling</b>4 feed posts a week, published on every channel the same day, with Stories in between.</li><li><b>Content creation</b>Carousels, weekly series like Tech Tip Tuesday and Talent of the Week, and launch content for Blacksmith Jobs.</li><li><b>Content management</b>Day-to-day running of every channel, from posting to community updates.</li><li><b>Community</b>Built and manage a developer community whose feedback has shaped the platform into what users actually need.</li><li><b>Paid ads</b>Meta signup campaigns for two audiences: developers who need experience, and hiring managers who want proof of skill.</li><li><b>B2B push</b>Now leading marketing into the B2B phase: hiring managers and bootcamps.</li></ul>
     </div>
     <div>
       <h3><span class="num">2</span>Results</h3>
-      <div class="res">
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. signups from Meta ads</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. cost per signup</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. engagement or follower growth</small></div>
-      </div>
+      <div class="res"><div class="stat"><strong>3,000+</strong><small>Users on the platform</small></div><div class="stat"><strong>200+</strong><small>Build It Challenge participants</small></div><div class="stat"><strong>5</strong><small>Winners above the threshold, including a woman developer</small></div></div>
     </div>
     <div>
       <h3><span class="num">3</span>Visuals</h3>
@@ -496,30 +482,20 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
 <dialog class="sheet" id="cs-ziona" aria-labelledby="cs-ziona-h">
   <div class="s-top"><span class="crumbs">Clients / Ziona</span><div class="s-actions"><button class="icon-btn copy" data-copy aria-label="Copy link to this case study">🔗</button><button class="icon-btn" data-close aria-label="Close" autofocus>✕</button></div></div>
   <div class="s-hero" style="--c1:#5B2A86;--c2:#F5C542">
-    <span class="c-role" style="color:var(--plum)">Content and growth</span>
+    <span class="c-role" style="color:var(--plum)">Creators, content and growth</span>
     <h2 id="cs-ziona-h">Ziona</h2>
-    <p>Ziona is a faith-based social app with Circles for faith communities, a Discover feed for Christian creators and Daily Anchors for daily faith practice. I handle its content and growth.</p>
-    <div class="c-tags"><span class="tag">Launch</span><span class="tag">Content</span><span class="tag">Meta app installs</span><span class="tag">Creators</span></div>
+    <p>Ziona is a faith-based social app with Circles for faith communities, a Discover feed for Christian creators and Daily Anchors for daily faith practice. I've run its content, creators and growth since it launched in August 2026.</p>
+    <div class="c-tags"><span class="tag">Influencers + UGC</span><span class="tag">Content strategy</span><span class="tag">Content creation</span><span class="tag">Media buying</span></div>
   </div>
   <div class="s-body">
+    <div class="feature"><span class="f-tag">Just wrapped</span><h3>Influencer campaign</h3><p>I planned and managed an influencer campaign with creators in Nigeria and the US. It is already picking up.</p></div>
     <div>
       <h3><span class="num">1</span>What I did</h3>
-      <ul class="did">
-        <li><b>Launch content</b>A sign-up teaser carousel built on dynamic phone-screen mockups.</li>
-        <li><b>Content calendars</b>Planned content around the app's Circles, Discover feed and Daily Anchors.</li>
-        <li><b>Reels and animations</b>Series like Anti-Sermon Monday and the Daily Anchors outro.</li>
-        <li><b>Growth strategy</b>A user-acquisition plan with Meta app-install campaigns across Nigeria and the US.</li>
-        <li><b>Creator programme</b>An onboarding pack and partnerships with Nigerian and US UGC creators.</li>
-        <li><b>Stakeholder deck</b>A scaling-plan deck in the brand's colours to get everyone aligned.</li>
-      </ul>
+      <ul class="did"><li><b>Influencer and UGC management</b>Briefed and managed influencers, plus a community of founding creators who volunteer UGC for the brand.</li><li><b>Content strategy</b>Content calendars built around Circles, the Discover feed and Daily Anchors.</li><li><b>Content creation</b>The launch carousel, Reels and animations like Anti-Sermon Monday and the Daily Anchors outro.</li><li><b>Community from day one</b>Grew the app to 300+ active users through community and messaging alone, with no paid marketing.</li><li><b>Media buying</b>Meta campaign strategy and setup for app installs in Nigeria and the US.</li><li><b>Stakeholder deck</b>A scaling-plan deck in the brand's colours to get everyone aligned.</li></ul>
     </div>
     <div>
       <h3><span class="num">2</span>Results</h3>
-      <div class="res">
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. app installs</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. cost per install</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. Reels views or reach</small></div>
-      </div>
+      <div class="res"><div class="stat"><strong>300+</strong><small>Users who found the app and engage, with zero ad spend</small></div><div class="stat"><strong>3,000</strong><small>Followers across TikTok, Instagram and Facebook</small></div><div class="stat"><strong>4 months</strong><small>From launch in August 2026</small></div><div class="stat"><strong>Founding creators</strong><small>A volunteer community making UGC for the brand</small></div></div>
     </div>
     <div>
       <h3><span class="num">3</span>Visuals</h3>
@@ -532,35 +508,26 @@ dialog.lb::backdrop{background:rgba(30,8,28,.92)}
 <dialog class="sheet" id="cs-antropee" aria-labelledby="cs-antropee-h">
   <div class="s-top"><span class="crumbs">Clients / Antropee</span><div class="s-actions"><button class="icon-btn copy" data-copy aria-label="Copy link to this case study">🔗</button><button class="icon-btn" data-close aria-label="Close" autofocus>✕</button></div></div>
   <div class="s-hero" style="--c1:#0D5C35;--c2:#F2C200">
-    <span class="c-role" style="color:var(--plum)">Marketing manager, head of paid media</span>
+    <span class="c-role" style="color:var(--plum)">Head of paid media</span>
     <h2 id="cs-antropee-h">Antropee</h2>
-    <p>Antropee is a marketing agency for African businesses. As marketing manager and head of paid media, I market the agency itself and run paid media for its clients. A few things I've worked on:</p>
-    <div class="c-tags"><span class="tag">Campaign strategy</span><span class="tag">Paid media</span><span class="tag">Scripts</span><span class="tag">Events</span></div>
+    <p>Antropee is a marketing agency for African businesses. I head its paid media division, covering social media ads and email marketing for the agency's clients, and I'm also its marketing manager.</p>
+    <div class="c-tags"><span class="tag">Paid media</span><span class="tag">Email marketing</span><span class="tag">Sales</span><span class="tag">App installs</span><span class="tag">User acquisition</span></div>
   </div>
   <div class="s-body">
+    <div class="feature"><span class="f-tag">Client result</span><h3>KJ Kilishi: 4x ROAS</h3><p>For every ₦1 KJ Kilishi spends on Meta ads, it gets ₦4 back in sales.</p></div>
     <div>
       <h3><span class="num">1</span>What I did</h3>
-      <ul class="did">
-        <li><b>Stay Ahead of the Curve</b>The agency's Q4 campaign strategy, fronted by its character AntroClause, across Meta, TikTok and LinkedIn, with Meta lead campaigns behind it.</li>
-        <li><b>Weekly recap videos</b>45-second videos breaking down the campaigns Antropee ran for clients in 2026.</li>
-        <li><b>Market Square by Antropee</b>Promotion and lead generation for the agency's event.</li>
-        <li><b>Scripts and copy</b>Ad video scripts and copywriting, hands-on in production.</li>
-        <li><b>Paid media playbook</b>The agency's paid media SOP, plus internal lessons teaching the team media buying.</li>
-      </ul>
+      <ul class="did"><li><small class="when">Oct 2026 to now</small><b>Head of paid media</b>Social media ads and email marketing for clients: sales, app installs and user acquisition across different niches.</li><li><small class="when">Oct 2026</small><b>Stay Ahead of the Curve</b>The agency's Q4 campaign strategy, fronted by its character AntroClause across Meta, TikTok and LinkedIn, with Meta lead campaigns behind it.</li><li><small class="when">Oct 2026</small><b>Weekly recap videos</b>45-second breakdowns of the campaigns Antropee ran for clients in 2026.</li><li><small class="when">Nov 2026</small><b>Paid media playbook</b>The division's SOP, written so anyone can pick it up.</li><li><small class="when">Nov 2026</small><b>Team lessons</b>Taught colleagues media buying, starting with how to pick the right channel for a client.</li><li><small class="when">Dec 2026</small><b>Market Square by Antropee</b>Promotion and lead generation for the agency's event on 11 December.</li></ul>
     </div>
     <div>
       <h3><span class="num">2</span>Results</h3>
-      <div class="res">
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. leads from the Q4 campaign</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. cost per lead</small></div>
-        <div class="stat todo"><strong>[Add a result]</strong><small>e.g. event sign-ups</small></div>
-      </div>
+      <div class="res"><div class="stat"><strong>4x</strong><small>ROAS for KJ Kilishi: ₦4 back for every ₦1</small></div><div class="stat"><strong>3 goals</strong><small>Sales, app installs and user acquisition campaigns</small></div><div class="stat"><strong>Many niches</strong><small>From food brands to apps</small></div></div>
     </div>
     <div>
       <h3><span class="num">3</span>Visuals</h3>
       <div class="vis" data-vis="antropee"></div>
     </div>
-    <div class="s-next"><a href="#" class="btn btn-pink" data-wa>Get results like this</a><a class="btn btn-white" href="#corperland">Back to: Corperland.ng</a></div>
+    <div class="s-next"><a href="#" class="btn btn-pink" data-wa>Get results like this</a><a class="btn btn-white" href="#corperland">Next: Corperland.ng</a></div>
   </div>
 </dialog>
 
@@ -586,35 +553,54 @@ const SITE = {
   canva: "https://gluco-cura.my.canva.site/portfolicreative"
 };
 
-/* VISUALS FOR EACH CLIENT CASE STUDY
-   1. Put the files in images/clients/<client>/  (jpg, png or webp for graphics, mp4 for videos, under 20MB)
-   2. Add one line per piece. type is "image", "video", "instagram" (embeds a public post or Reel) or "link" (opens in a new tab)
-   Example:
-     { type:"image", src:"images/clients/ziona/launch-1.jpg", caption:"Launch teaser carousel, slide 1" },
-     { type:"video", src:"images/clients/ziona/anti-sermon.mp4", poster:"images/clients/ziona/anti-sermon.jpg", caption:"Anti-Sermon Monday Reel" },
-     { type:"instagram", src:"https://www.instagram.com/reel/xxxx/", caption:"Reel on Instagram" },   (just the post link, no embed code needed)
-     { type:"link",  src:"https://www.tiktok.com/@xxxx/video/xxxx", poster:"images/clients/ziona/tiktok.jpg", caption:"TikTok" },
+/* VISUALS AND LIBRARY: NO FOLDERS NEEDED
+   Upload images straight into the main folder of your GitHub repo with these exact names.
+   Any of .jpg .png .jpeg .webp works (videos: .mp4). Names you haven't uploaded stay hidden.
+
+   CORPERLAND     corperland-email-1 to 4,  corperland-article-1 to 3,  corperland-ads-1 to 3
+   BLACKSMITHEXP  blacksmith-ads-1 to 3,  blacksmith-buildit-1 to 4,  blacksmith-content-1 to 6
+   ZIONA          ziona-content-1 to 6,  ziona-ads-1 to 3,  ziona-influencer-1 to 4 (videos, .mp4)
+   ANTROPEE       antropee-ads-1 to 4,  antropee-content-1 to 3,  antropee-email-1 to 2
+   LOGOS          logo-corperland, logo-blacksmithexp, logo-ziona, logo-antropee (.png)
+   LIBRARY        library-graphic-1 to 10,  library-carousel-1 to 6,  library-email-1 to 4,  library-video-1 to 6 (.mp4)
+
+   Example: upload blacksmith-ads-1.png and it shows up under blacksmithexp > Visuals.
+   To give one piece its own caption, add a line like:
+     { slot:"blacksmith-ads-1", caption:"Meta signup campaign results" },
+   Instagram posts or Reels: just the link
+     { type:"instagram", src:"https://www.instagram.com/reel/xxxx/", caption:"Influencer Reel" },
 */
+const slots = (base, n, caption, extra = {}) => Array.from({length:n}, (_, i) => ({ slot:`${base}-${i + 1}`, caption, ...extra }));
 const VISUALS = {
-  corperland: [],
+  corperland: [
+    ...slots("corperland-email", 4, "Email campaign"),
+    ...slots("corperland-article", 3, "Information Hub article"),
+    ...slots("corperland-ads", 3, "Paid media"),
+  ],
   blacksmith: [
+    ...slots("blacksmith-ads", 3, "Paid ads"),
+    ...slots("blacksmith-buildit", 4, "Build It Challenge"),
+    ...slots("blacksmith-content", 6, "Content"),
     { type:"instagram", src:"https://www.instagram.com/reel/DafVbBpAp-2/", caption:"Reel for blacksmithexp" },
     { type:"instagram", src:"https://www.instagram.com/p/DgfIH7ZCGgY/", caption:"Post for blacksmithexp" },
   ],
-  ziona: [],
-  antropee: []
+  ziona: [
+    ...slots("ziona-influencer", 4, "Influencer campaign", {type:"video"}),
+    ...slots("ziona-content", 6, "Content"),
+    ...slots("ziona-ads", 3, "Paid media"),
+  ],
+  antropee: [
+    ...slots("antropee-ads", 4, "Paid media results"),
+    ...slots("antropee-content", 3, "Campaign creative"),
+    ...slots("antropee-email", 2, "Email"),
+  ]
 };
-
-/* CREATIVE LIBRARY
-   Put the files in library/  and add one line per piece.
-   kind is one of: "graphic", "carousel", "video", "email"
-   Example:
-     { kind:"graphic",  type:"image", src:"library/kj-promo.jpg", title:"Promo flyer", client:"KJ Kilishi" },
-     { kind:"video",    type:"video", src:"library/reel-1.mp4", poster:"library/reel-1.jpg", title:"UGC-style ad", client:"Ziona" },
-     { kind:"email",    type:"image", src:"library/corperland-email.png", title:"NERD launch email", client:"Corperland.ng" },
-     { kind:"video",    type:"instagram", src:"https://www.instagram.com/reel/xxxx/", title:"Reel", client:"blacksmithexp" },
-*/
-const LIBRARY = [];
+const LIBRARY = [
+  ...slots("library-graphic", 10, "", {kind:"graphic"}),
+  ...slots("library-carousel", 6, "", {kind:"carousel"}),
+  ...slots("library-email", 4, "", {kind:"email"}),
+  ...slots("library-video", 6, "", {kind:"video", type:"video"}),
+];
 
 /* ========================================================= */
 document.documentElement.classList.add("js");
@@ -701,15 +687,19 @@ if(!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches){
 /* tiles (shared by case studies and library) */
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KIND = {graphic:"Graphic", carousel:"Carousel", video:"Video", email:"Email"};
+const IMG_EXT = ["jpg","png","jpeg","webp","JPG","PNG","JPEG"], VID_EXT = ["mp4","MP4"];
 function tileHTML(it, idx, group){
   const label = esc(it.title || it.caption || "");
+  const isVid = it.type === "video";
+  const src = it.slot ? it.slot + "." + (isVid ? VID_EXT : IMG_EXT)[0] : it.src;
+  const base = it.slot ? ` data-base="${esc(it.slot)}"` : "";
   let media = "";
-  if(it.type === "video") media = `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`;
+  if(isVid) media = `<video src="${esc(src)}"${base} ${it.poster ? `poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>`;
   else if(it.type === "link") media = it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy"><span class="play" aria-hidden="true">↗</span>` : `<div class="ph-tile" style="--ar:4/3"><span>Open link ↗</span></div>`;
-  else media = `<img src="${esc(it.src)}" alt="${label}" loading="lazy">`;
+  else media = `<img src="${esc(src)}"${base} alt="${label}" loading="${group === "library" ? "eager" : "lazy"}">`;
   const kind = it.kind ? `<span class="kind">${KIND[it.kind] || esc(it.kind)}</span>` : "";
   const cap = (label || it.client || kind) ? `<span class="t-cap"><span><b>${label}</b>${it.client ? `<small>${esc(it.client)}</small>` : ""}</span>${kind}</span>` : "";
-  return `<button type="button" class="tile" data-group="${group}" data-idx="${idx}" data-kind="${esc(it.kind || "")}" aria-label="Open ${label || "piece"}">${media}${cap}</button>`;
+  return `<button type="button" class="tile real" data-group="${group}" data-idx="${idx}" data-kind="${esc(it.kind || "")}" aria-label="Open ${label || "piece"}">${media}${cap}</button>`;
 }
 function placeholders(n, words){
   const ars = ["4/5","1/1","4/5","4/3","1/1","4/5"];
@@ -741,14 +731,56 @@ Object.entries(VISUALS).forEach(([k, list]) => {
   addEmbeds(box, list);
 });
 
+/* hide any piece whose file isn't uploaded (tries each extension first) */
+function emptyState(box){
+  if(box.id === "lib-grid"){ box.innerHTML = placeholders(8, ["Graphic coming soon","Carousel coming soon","Video coming soon","Email coming soon"]); return; }
+  if(box.nextElementSibling && box.nextElementSibling.classList.contains("embeds")){ box.hidden = true; return; }
+  box.innerHTML = placeholders(3, ["Visuals coming soon"]);
+}
+function dropTile(tile){
+  const box = tile.parentElement, it = (GROUPS[tile.dataset.group] || [])[+tile.dataset.idx];
+  if(it) it.missing = true;
+  tile.remove();
+  if(box && !box.querySelector(".tile.real")) emptyState(box);
+  if(box && box.id === "lib-grid") refreshChips();
+}
+document.addEventListener("error", e => {
+  const el = e.target;
+  if(!(el instanceof HTMLImageElement || el instanceof HTMLVideoElement)) return;
+  const tile = el.closest(".tile.real"); if(!tile) return;
+  if(el.dataset.base){
+    const exts = el.tagName === "VIDEO" ? VID_EXT : IMG_EXT, i = +(el.dataset.ext || 0) + 1;
+    if(i < exts.length){ el.dataset.ext = i; el.src = el.dataset.base + "." + exts[i]; return; }
+  }
+  dropTile(tile);
+}, true);
+document.addEventListener("load", e => {
+  const el = e.target; if(!(el instanceof HTMLImageElement)) return;
+  const tile = el.closest(".tile.real"); if(!tile) return;
+  tile.classList.add("ok");
+  const it = (GROUPS[tile.dataset.group] || [])[+tile.dataset.idx]; if(it && it.slot) it.src = el.currentSrc || el.src;
+}, true);
+document.addEventListener("loadedmetadata", e => {
+  const el = e.target; if(!(el instanceof HTMLVideoElement)) return;
+  const tile = el.closest(".tile.real"); if(!tile) return;
+  tile.classList.add("ok");
+  const it = (GROUPS[tile.dataset.group] || [])[+tile.dataset.idx]; if(it && it.slot) it.src = el.currentSrc || el.src;
+}, true);
+
 /* library + filters */
 GROUPS.library = LIBRARY;
+function refreshChips(){
+  const tiles = [...grid.querySelectorAll(".tile.real")], embeds = grid.nextElementSibling && grid.nextElementSibling.classList.contains("embeds") ? grid.nextElementSibling.children.length : 0;
+  if(!tiles.length && !embeds){ chipBox.innerHTML = ["All","Graphics","Carousels","Videos","Emails"].map((k, i) => `<button class="chip" aria-pressed="${i === 0}" disabled>${k}</button>`).join(""); return; }
+  const cur = chipBox.querySelector('[aria-pressed="true"]')?.dataset.f || "all";
+  const kinds = ["all", ...Object.keys(KIND).filter(k => tiles.some(t => t.dataset.kind === k))];
+  chipBox.innerHTML = kinds.map(k => `<button class="chip" aria-pressed="${k === cur}" data-f="${k}">${k === "all" ? "All" : KIND[k] + "s"}<b>${k === "all" ? tiles.length + embeds : tiles.filter(t => t.dataset.kind === k).length}</b></button>`).join("");
+}
 const grid = document.getElementById("lib-grid"), chipBox = document.querySelector(".library .chips");
 if(LIBRARY.length){
   grid.innerHTML = LIBRARY.map((it, i) => it.type === "instagram" ? "" : tileHTML(it, i, "library")).join("");
   addEmbeds(grid, LIBRARY);
-  const kinds = ["all", ...Object.keys(KIND).filter(k => LIBRARY.some(it => it.kind === k))];
-  chipBox.innerHTML = kinds.map(k => `<button class="chip" aria-pressed="${k === "all"}" data-f="${k}">${k === "all" ? "All" : KIND[k] + "s"}<b>${k === "all" ? LIBRARY.length : LIBRARY.filter(it => it.kind === k).length}</b></button>`).join("");
+  refreshChips();
   chipBox.addEventListener("click", e => {
     const c = e.target.closest(".chip"); if(!c) return;
     chipBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
@@ -770,16 +802,19 @@ const lb = document.getElementById("lb"), stage = document.getElementById("lb-st
 let lbGroup = null, lbIdx = 0;
 function showLB(){
   const list = GROUPS[lbGroup], it = list[lbIdx];
+  if(it.slot && !it.src){ const m = document.querySelector(`.tile[data-group="${lbGroup}"][data-idx="${lbIdx}"] img, .tile[data-group="${lbGroup}"][data-idx="${lbIdx}"] video`); if(m) it.src = m.currentSrc || m.src; }
   stage.innerHTML = it.type === "video" ? `<video src="${esc(it.src)}" controls autoplay playsinline></video>` : `<img src="${esc(it.src)}" alt="${esc(it.title || it.caption || "")}">`;
-  cap.innerHTML = `<b>${esc(it.title || it.caption || "")}</b>${it.client ? ` <span>${esc(it.client)}</span>` : ""} <span style="opacity:.6">(${lbIdx + 1} of ${list.length})</span>`;
+  const shown = list.filter(x => !x.missing && ["image","video",undefined].includes(x.type));
+  cap.innerHTML = `<b>${esc(it.title || it.caption || KIND[it.kind] || "")}</b>${it.client ? ` <span>${esc(it.client)}</span>` : ""} <span style="opacity:.6">(${shown.indexOf(it) + 1} of ${shown.length})</span>`;
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button.tile"); if(!t) return;
   const it = GROUPS[t.dataset.group][+t.dataset.idx];
+  if(it.slot){ const m = t.querySelector("img,video"); if(m) it.src = m.currentSrc || m.src; }
   if(it.type === "link") return window.open(it.src, "_blank", "noopener");
   lbGroup = t.dataset.group; lbIdx = +t.dataset.idx; showLB(); lb.showModal();
 });
-const step = d => { const list = GROUPS[lbGroup]; let n = lbIdx; do { n = (n + d + list.length) % list.length; } while(!["image","video"].includes(list[n].type) && n !== lbIdx); lbIdx = n; showLB(); };
+const step = d => { const list = GROUPS[lbGroup]; let n = lbIdx; do { n = (n + d + list.length) % list.length; } while((list[n].missing || !["image","video",undefined].includes(list[n].type)) && n !== lbIdx); lbIdx = n; showLB(); };
 document.getElementById("lb-prev").onclick = () => step(-1);
 document.getElementById("lb-next").onclick = () => step(1);
 document.querySelector("[data-lb-close]").onclick = () => lb.close();
@@ -795,6 +830,7 @@ function route(){
   if(openSheet && openSheet.id !== "cs-" + slug){ const s = openSheet; openSheet = null; s.close(); }
   if(SLUGS.includes(slug)){
     const d = document.getElementById("cs-" + slug);
+    d.querySelectorAll('img[loading="lazy"]').forEach(i => i.loading = "eager");
     if(!d.open){ d.showModal(); d.scrollTop = 0; if(window.instgrm) window.instgrm.Embeds.process(); }
     openSheet = d;
     document.title = d.querySelector("h2").textContent + " case study | Z Does Marketing";
